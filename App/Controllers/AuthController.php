@@ -2,6 +2,9 @@
 
 namespace App\Controllers;
 
+use App\Core\DotEnv;
+use App\Models\User;
+
 class AuthController 
 {
     public function showLogin()
@@ -13,15 +16,15 @@ class AuthController
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = $_POST['email'] ?? '';
             $password = $_POST['password'] ?? '';
-            $userModel = new \App\Models\User();
+            $userModel = new User();
             $user = $userModel->findByEmail($email);
             if ($user && password_verify($password, $user['password'])) {
                 $_SESSION['user_id'] = $user['id'];
-                header('Location: /capstone4-mvc/public/users');
+                header('Location:' . DotEnv::env('APP_URL') . '/users');
                 exit;
             } else {
                 $_SESSION['error'] = 'Invalid credentials.';
-                header('Location: /capstone4-mvc/public/users');
+                header('Location:' . DotEnv::env('APP_URL') . '/users');
                 exit;
             }
         }
@@ -38,26 +41,26 @@ class AuthController
             $email = $_POST['email'] ?? '';
             $password = $_POST['password'] ?? '';
             $confirm_password = $_POST['confirm_password'] ?? '';
-            $userModel = new \App\Models\User();
+            $userModel = new User();
             if ($userModel->findByEmail($email)) {
                 $_SESSION['error'] = 'Email already exists.';
-                header('Location: /capstone4-mvc/public/users');
+                header('Location:' . DotEnv::env('APP_URL') . '/users');
                 exit;
             }
             if ($password !== $confirm_password) {
                 $_SESSION['error'] = 'Passwords do not match.';
-                header('Location: /capstone4-mvc/public/auth/register');
+                header('Location:' . DotEnv::env('APP_URL') . '/auth/register');
                 exit;
             }
             if (strlen($password) < 6) {
                 $_SESSION['error'] = 'Password must be at least 6 characters.';
-                header('Location: /capstone4-mvc/public/auth/register');
+                header('Location:' . DotEnv::env('APP_URL') . '/auth/register');
                 exit;
             }
             $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
             $userModel->create($email, $hashedPassword);
             $_SESSION['success'] = 'Registration successful. Please login.';
-            header('Location: /capstone4-mvc/public/users');
+            header('Location:' . DotEnv::env('APP_URL') . '/users');
             exit;
         }
         return $this->view('register');
@@ -66,7 +69,7 @@ class AuthController
     {
         // var_dump($_SESSION);
         session_destroy();
-        header('Location: /capstone4-mvc/public/auth/login');
+        header('Location' . DotEnv::env('APP_URL') . '/auth/login');
         exit;
     }
     private function view($view)
