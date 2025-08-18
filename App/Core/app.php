@@ -14,7 +14,7 @@ final class App
         if (self::$pdo === null) {
             try {
                 self::$pdo = new PDO(
-                    'mysql:host=localhost;dbname=capstone4-mvc;charset=utf8',
+                    "mysql:host=" . DotEnv::env('DB_HOST') . ";dbname=" . DotEnv::env('DB_NAME') . ";charset=utf8",
                     'root',
                     '',
                     [

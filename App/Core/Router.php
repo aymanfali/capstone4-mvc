@@ -3,25 +3,20 @@ namespace App\Core;
 
 final class Router
 {
-    
-    private array $routes = ['GET' => [], 'POST' => []];
+    private static array $routes = ['GET' => [], 'POST' => []];
 
-    public function get(string $path, $handler): void  { $this->routes['GET'][$this->norm($path)]  = $handler; }
-    public function post(string $path, $handler): void { $this->routes['POST'][$this->norm($path)] = $handler; }
+    public static function get(string $path, $handler): void  { self::$routes['GET'][self::norm($path)]  = $handler; }
+    public static function post(string $path, $handler): void { self::$routes['POST'][self::norm($path)] = $handler; }
 
-    public function dispatch(string $method, string $uri): void
+    public static function dispatch(string $method, string $uri): void
     {
-
-        $path = $this->norm(parse_url($uri, PHP_URL_PATH) ?: '/');
-        
-        $handler = $this->routes[$method][$path] ?? null;
-
+        $path = self::norm(parse_url($uri, PHP_URL_PATH) ?: '/');
+        $handler = self::$routes[$method][$path] ?? null;
         if (!$handler) {
             http_response_code(404);
             echo "404 Not Found";
             return;
         }
-
         if (is_array($handler)) {
             [$class, $action] = $handler;
             (new $class())->$action();
@@ -30,7 +25,7 @@ final class Router
         }
     }
 
-    private function norm(string $p): string
+    private static function norm(string $p): string
     {
         $p = rtrim($p, '/');
         return $p === '' ? '/' : $p;

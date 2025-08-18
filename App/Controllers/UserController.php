@@ -1,6 +1,7 @@
 <?php
 namespace App\Controllers;
 
+use App\Core\DotEnv;
 use App\Core\Session;
 use App\Models\User;
 
@@ -9,6 +10,10 @@ class UserController
 
     function index()
     {
+        if (!Session::get('user_id')) {
+            header('Location:' . DotEnv::env('APP_URL') . '/auth/login');
+            exit;
+        }
         $user = new User();
         if (isset($_GET['search']) && $_GET['search'] !== '') {
             $users = $user->search($_GET['search']);
@@ -60,7 +65,7 @@ class UserController
                 $user->update($id, $email);
             }
             Session::set('success', 'User updated successfully.');
-            header('Location: /capstone4-mvc/public/users');
+            header('Location:' . DotEnv::env('APP_URL') . '/users');
             exit;
         }
     }
@@ -74,7 +79,7 @@ class UserController
             $user->delete($id);
         }
     Session::set('success', 'User deleted successfully.');
-    header('Location: /capstone4-mvc/public/users');
+    header('Location:' . DotEnv::env('APP_URL') . '/users');
     exit;
     }
 }

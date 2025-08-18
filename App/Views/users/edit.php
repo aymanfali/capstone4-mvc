@@ -8,12 +8,16 @@
 </head>
 
 <body>
-    <form method="POST" action="/capstone4-mvc/public/users/update">
+    <h1>Edit User with id = <?= isset($user['id']) ? htmlspecialchars($user['id']) : '' ?></h1>
+    <form method="POST" action="<?= \App\Core\DotEnv::env('APP_URL') ?>/users/update">
         <input type="hidden" name="id" value="<?= isset($user['id']) ? htmlspecialchars($user['id']) : '' ?>">
-    <input type="email" name="email" placeholder="Enter your email" value="<?= isset($user['email']) ? htmlspecialchars($user['email']) : '' ?>"><br>
-    <input type="password" name="password" placeholder="Enter new password (leave blank to keep current)"><br>
-    <input type="password" name="confirm_password" placeholder="Confirm new password"><br>
-    <input type="submit" value="Send">
+        <label for="">email</label>
+        <input type="email" name="email" placeholder="Enter your email" value="<?= isset($user['email']) ? htmlspecialchars($user['email']) : '' ?>"><br>
+        <label for="">password</label>
+        <input type="password" name="password" placeholder="Enter new password (leave blank to keep current)"><br>
+        <label for="">confirm password</label>
+        <input type="password" name="confirm_password" placeholder="Confirm new password"><br>
+        <input type="submit" value="Send">
     </form>
 </body>
 

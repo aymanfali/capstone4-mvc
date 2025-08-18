@@ -8,6 +8,10 @@
 </head>
 
 <body>
+    <ul>
+        <li><a href="<?= \App\Core\DotEnv::env('APP_URL') ?>/home">Home</a></li>
+        <li>Users</li>
+    </ul>
     <form method="GET" action="/capstone4-mvc/public/users">
         <input type="text" name="search" placeholder="Search by email">
         <input type="submit" value="Search">

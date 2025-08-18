@@ -1,6 +1,5 @@
 
 <?php
-session_start();
 
 // Simple PSR-4-ish autoloader for App\*
 spl_autoload_register(function ($class) {
@@ -11,6 +10,10 @@ spl_autoload_register(function ($class) {
         if (file_exists($file)) require $file;
     }
 });
+
+use App\Core\DotEnv;
+(new DotEnv(__DIR__ . '/../.env'))->load();
+session_start();
 
 // Create router and include all routes
 $router = new App\Core\Router();

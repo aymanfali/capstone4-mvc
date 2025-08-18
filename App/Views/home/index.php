@@ -10,8 +10,7 @@
 <body>
     <ul>
         <li>Home</li>
-        <li><a href="/capstone4-mvc/public/users">users</a></li>
-        <li><a href="/capstone4-mvc/public/books">books</a></li>
+        <li><a href="<?= \App\Core\DotEnv::env('APP_URL') ?>/users">users</a></li>
     </ul>
     <h1>Welcome in the library</h1>
 </body>
